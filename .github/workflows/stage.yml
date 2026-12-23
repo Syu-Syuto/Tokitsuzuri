@@ -1,0 +1,54 @@
+name: Verify Mac preview and stage assets
+on:
+  workflow_dispatch:
+    inputs:
+      cpu:
+        type: choice
+        options: [arm64, x64]
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 50acea2825f0990ec6c0585068397f2f2487daf7
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51364836701
+          name: mac-${{ inputs.cpu }}
+      - name: Inspect package
+        env:
+          CPU: ${{ inputs.cpu }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,os,struct,unicodedata,plistlib
+          cpu=os.environ['CPU']
+          with zipfile.ZipFile(f'Tokitsuzuri-Mac-0.9.1-{cpu}.zip') as z:
+              assert not z.testzip()
+              files={unicodedata.normalize('NFC',n):n for n in z.namelist()}
+              root='時綴.app/Contents/'
+              info=plistlib.loads(z.read(files[root+'Info.plist']))
+              assert info['CFBundleShortVersionString']=='0.9.1'
+              exe=files[root+'MacOS/'+unicodedata.normalize('NFC',info['CFBundleExecutable'])]
+              assert z.getinfo(exe).external_attr>>16&0o111
+              assert struct.unpack_from('<I',z.read(exe),4)[0]=={'arm64':0x100000c,'x64':0x1000007}[cpu]
+              assert Path('mac/app/index.html').read_bytes() in z.read(files[root+'Resources/app.asar'])
+              print(cpu,info.get('LSMinimumSystemVersion'))
+          PY
+          sha256sum *.zip
+      - name: Stage verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPU: ${{ inputs.cpu }}
+        run: |
+          test "$(gh release view mac-v0.9.1 --json isDraft --jq .isDraft)" = true
+          gh release upload mac-v0.9.1 "Tokitsuzuri-Mac-0.9.1-$CPU.zip"
