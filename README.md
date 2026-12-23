@@ -2,6 +2,12 @@
 
 写真をまとめて読み込み、音楽の小節に合わせてスライドショーを作るアプリです。
 
+## [利用規約・免責事項（全版共通）](https://syu-syuto.github.io/Tokitsuzuri/terms.html)
+
+時綴は無償で利用・改変できます。個人用の改変版に公開義務はありません。第三者に配布する場合は、**無償・同一条件の継承・一つ前の参照元の明記**が必須です。改変版をもとにした場合は、その改変版を明記してください。
+
+作者は動作やデータの保存を保証せず、法令で認められる最大限の範囲で一切の責任を負いません。[規約全文（テキスト）](LICENSE.txt)
+
 ## ブラウザ版
 
 **[時綴を今すぐ開く](https://syu-syuto.github.io/Tokitsuzuri/)** ｜ [HTMLをダウンロード](https://github.com/Syu-Syuto/Tokitsuzuri/releases/download/v0.9.1/Tokitsuzuri-Web-0.9.1.html)
