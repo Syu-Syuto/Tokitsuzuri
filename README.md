@@ -1,6 +1,20 @@
 # 時綴（ときつづり）
 
-写真をまとめて読み込み、音楽の小節に合わせてスライドショーを作る Windows 用アプリです。
+写真をまとめて読み込み、音楽の小節に合わせてスライドショーを作るアプリです。
+
+## ブラウザ版
+
+**[時綴を今すぐ開く](https://syu-syuto.github.io/Tokitsuzuri/)** ｜ [HTMLをダウンロード](https://github.com/Syu-Syuto/Tokitsuzuri/releases/download/v0.9.1/Tokitsuzuri-Web-0.9.1.html)
+
+パソコンの Chrome または Edge を推奨します。オフラインではダウンロードした HTML を開いてください。ブラウザや端末を変えるときは、先にプロジェクトを .tktz ファイルで保存してください。
+
+## [Mac版 v0.9.1](https://github.com/Syu-Syuto/Tokitsuzuri/releases/tag/mac-v0.9.1)
+
+「このMacについて」でチップを確認し、Apple Silicon 用の ZIP を展開して「時綴.app」をアプリケーションに移してください。
+
+- [Apple Silicon（Mシリーズ）](https://github.com/Syu-Syuto/Tokitsuzuri/releases/download/mac-v0.9.1/Tokitsuzuri-Mac-0.9.1-arm64.zip)
+
+Intel Mac ではブラウザ版をご利用ください。Apple Silicon 版は macOS 13 以降向けの試用版です。Developer ID 署名・Appleの公証はありません。macOS が起動を止める場合は、セキュリティ設定を変更せず [ブラウザ版](https://syu-syuto.github.io/Tokitsuzuri/) をお使いください。
 
 ## [Windows 64ビット版 v0.9.1 をダウンロード](https://github.com/Syu-Syuto/Tokitsuzuri/releases/tag/v0.9.1)
 
@@ -18,10 +32,12 @@
 3. 編集画面で順番や構図、色、動き、テキストを調整します。
 4. Ctrl+S でプロジェクトを保存し、MP4 に書き出します。
 
-## 動作環境
+## Windows版の動作環境
 
 Windows 10 / 11（x64）、.NET Framework 4.8、[Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) が必要です。MP4 出力には H.264 と AAC のエンコードに対応した環境が必要です。
 
 [取扱説明書](https://github.com/Syu-Syuto/Tokitsuzuri/releases/download/v0.9.1/Tokitsuzuri-README-0.9.1.txt)
 
-このリポジトリは配布専用です。Releases の「Source code」はアプリ本体を含みません。
+Releases の「Source code」は開発用です。起動するには上のリンクから各環境用のファイルをお選びください。
+
+
