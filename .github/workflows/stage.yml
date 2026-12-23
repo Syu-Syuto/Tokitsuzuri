@@ -32,9 +32,10 @@ jobs:
           from pathlib import Path
           import zipfile,os,struct,unicodedata,plistlib
           cpu=os.environ['CPU']
-          with zipfile.ZipFile(f'Tokitsuzuri-Mac-0.9.1-{cpu}.zip') as z:
+          with zipfile.ZipFile(f'Tokitsuzuri-Mac-0.9.1-{cpu}.zip',metadata_encoding="utf-8") as z:
               assert not z.testzip()
               files={unicodedata.normalize('NFC',n):n for n in z.namelist()}
+              print(list(files)[:5])
               root='時綴.app/Contents/'
               info=plistlib.loads(z.read(files[root+'Info.plist']))
               assert info['CFBundleShortVersionString']=='0.9.1'
@@ -52,3 +53,4 @@ jobs:
         run: |
           test "$(gh release view mac-v0.9.1 --json isDraft --jq .isDraft)" = true
           gh release upload mac-v0.9.1 "Tokitsuzuri-Mac-0.9.1-$CPU.zip"
+
