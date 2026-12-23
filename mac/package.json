@@ -1,0 +1,17 @@
+{
+  "name": "tokitsuzuri",
+  "productName": "譎らｶｴ",
+  "version": "0.9.1",
+  "description": "髻ｳ讌ｽ縺ｨ蜀咏悄縺ｧ縺､縺上ｋ繧ｹ繝ｩ繧､繝峨す繝ｧ繝ｼ",
+  "author": "Tokitsuzuri",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --mac dir --publish never --config electron-builder.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}
