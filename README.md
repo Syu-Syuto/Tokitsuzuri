@@ -14,7 +14,7 @@
 
 - [Apple Silicon（Mシリーズ）](https://github.com/Syu-Syuto/Tokitsuzuri/releases/download/mac-v0.9.1/Tokitsuzuri-Mac-0.9.1-arm64.zip)
 
-Intel Mac ではブラウザ版をご利用ください。Apple Silicon 版は macOS 13 以降向けの試用版です。Developer ID 署名・Appleの公証はありません。macOS が起動を止める場合は、セキュリティ設定を変更せず [ブラウザ版](https://syu-syuto.github.io/Tokitsuzuri/) をお使いください。
+Intel Mac は上のMac版配布ページで x64 版が選べない場合、ブラウザ版をご利用ください。Apple Silicon 版は macOS 13 以降向けの試用版です。Developer ID 署名・Appleの公証はありません。macOS が起動を止める場合は、セキュリティ設定を変更せず [ブラウザ版](https://syu-syuto.github.io/Tokitsuzuri/) をお使いください。
 
 ## [Windows 64ビット版 v0.9.1 をダウンロード](https://github.com/Syu-Syuto/Tokitsuzuri/releases/tag/v0.9.1)
 
